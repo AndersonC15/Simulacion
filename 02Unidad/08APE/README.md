@@ -1,28 +1,37 @@
-# APE 08 — Variables aleatorias mediante Transformada Inversa
+# APE 08 — Generación de variables aleatorias mediante Transformada Inversa
 
 **Anderson Mateo Coello Jaramillo · Simulación · Quinto ciclo · Unidad 2.**
 
-Implementación en **Python y Java**, con **MVC, POO y Strategy**, de la guía 008:
-generar 10 000 uniformes, transformarlos en exponenciales con λ = 0.5, 1 y 2,
-y comparar muestras, histogramas, medias, varianzas y errores con la teoría.
+Práctica de **Simulación, quinto ciclo de Computación**. Implementé el mismo experimento en **Python y Java**: generar 10 000 uniformes U(0,1), aplicar la Transformada Inversa para obtener muestras exponenciales con **λ = 0.5, 1 y 2**, y comparar sus histogramas, medias y varianzas con los valores teóricos.
 
-- [Análisis completo de requisitos y decisiones](docs/ANALISIS_REQUISITOS.md).
-- [Siete preguntas de control respondidas](docs/PREGUNTAS_CONTROL.md).
-- [Informe académico con resultados y gráficas](APE08-CoelloAnderson-U2-Simulacion.pdf).
-- [Evidencia de verificación](docs/VERIFICACION.md).
-- [Guía original](ape_guia%20simulacion%20semana%208%20(Repaired).pdf).
+Organicé ambos programas con **MVC y POO**. Utilicé **Strategy** para separar las distribuciones Uniforme y Exponencial del experimento que transforma las observaciones.
 
-La guía dice **«Practica no calificada pero necesaria para la siguiente practica»**.
-No incluye una rúbrica ni pide un video. MVC responde a la solicitud del usuario;
-el informe PDF, las pruebas y la comparación completa continúan el enfoque de las APE anteriores.
+## Informe de la práctica
 
-## Preparación y ejecución
+El informe está en [APE08-CoelloAnderson-U2-Simulacion.pdf](APE08-CoelloAnderson-U2-Simulacion.pdf). Sigue el formato de los informes anteriores: encabezado institucional, identificación, objetivos, materiales, herramientas, metodología, resultados, siete preguntas de control, conclusiones, bibliografía y anexos.
 
-Requisitos: **Python ≥ 3.11**, `venv`, `pip`, **JDK ≥ 21** y **Maven**.
-Los scripts usan Bash y están comprobados en Linux. Java compila con `release=21`.
-Se necesita acceso a las dependencias para la instalación inicial si no están disponibles localmente.
+La fuente de los requisitos y de los datos académicos es la [guía original de la práctica 008](ape_guia%20simulacion%20semana%208%20%28Repaired%29.pdf). Las fechas de la práctica son **19 y 20 de noviembre de 2026**.
 
-Desde esta carpeta, `02Unidad/08APE`:
+El PDF es un documento entregable conservado en la raíz de `08APE`. Los scripts actuales generan y verifican los experimentos; **no reconstruyen ni actualizan el informe PDF**. Si cambio los parámetros o el contenido del proyecto, debo revisar el informe por separado.
+
+## Requisitos
+
+- Linux y Bash para los scripts incluidos.
+- **Python 3.11 o superior**, con `venv` y `pip`.
+- **JDK 21 o superior**, con `java` y `javac`, y **Maven**. El proyecto compila con `release=21`.
+- Conexión para descargar dependencias durante la preparación, si no están disponibles localmente.
+
+Python utiliza NumPy y Pandas para verificar y consolidar los datos, y Matplotlib para las gráficas. Java calcula sus muestras y genera sus PNG mediante Java2D, sin ejecutar Python. JUnit se utiliza solamente en las pruebas. Ambos programas guardan las gráficas sin abrir ventanas.
+
+## Preparar y ejecutar todo
+
+Desde la raíz del repositorio, entro en la práctica:
+
+```bash
+cd 02Unidad/08APE
+```
+
+Si ya estoy en `08APE`, ejecuto directamente:
 
 ```bash
 bash scripts/preparar.sh
@@ -31,18 +40,20 @@ bash scripts/verificar.sh
 ```
 
 La preparación crea `.venv`, instala las bibliotecas y el paquete editable y compila/prueba Java.
-La ejecución genera muestras y gráficas de ambos lenguajes, comprueba todos sus datos y construye
-el PDF. La verificación ejecuta JUnit, unittest y la comparación de los resultados principales.
+La ejecución genera muestras y gráficas de ambos lenguajes y construye las tablas comparativas.
+La verificación ejecuta JUnit, unittest y la comparación de los resultados principales.
 Los scripts resuelven la carpeta desde su ubicación, por lo que también admiten rutas absolutas.
 
-Los resultados con los mismos nombres se reemplazan. Para conservar otra corrida, utiliza
+En una copia recién descargada sigo el orden **preparar → ejecutar → verificar**. La verificación necesita los archivos principales de `resultados/`, que no se incluyen en Git.
+
+Los resultados con los mismos nombres se reemplazan. Para conservar otra corrida, utilizo
 `--salida` en los comandos individuales. `.venv`, `java/target`, `.cache` y `resultados` están
 excluidos de Git y se reconstruyen con esos comandos; el informe PDF está fuera de resultados.
 
-## Python por separado
+## Ejecutar Python por separado
 
 ```bash
-.venv/bin/python -m ape08
+.venv/bin/python -m ape08 --salida resultados/demo_python
 .venv/bin/python -m ape08 --help
 ```
 
@@ -54,7 +65,7 @@ python -m ape08 --semilla 123457 --cantidad 10000 --tasas 0.5,1,2 --salida resul
 deactivate
 ```
 
-Se instala el comando `.venv/bin/ape08`. Instalación manual equivalente:
+Para utilizar la salida principal, ejecuto `.venv/bin/python -m ape08` sin opciones. Se instala además el comando `.venv/bin/ape08`. Para preparar únicamente Python desde `08APE`:
 
 ```bash
 python3 -m venv .venv
@@ -62,17 +73,16 @@ python3 -m venv .venv
 .venv/bin/python -m pip install --no-build-isolation --no-deps -e ./python
 ```
 
-NumPy verifica cálculos; Pandas lee y consolida tablas; Matplotlib genera PNG con backend Agg,
-sin abrir ventanas; ReportLab construye el informe. `setuptools` permite instalar el paquete.
+El archivo de dependencias está en **`python/requirements.txt`**, no en la raíz de `08APE`. `setuptools` permite instalar el paquete.
 [requirements-lock.txt](python/requirements-lock.txt) registra las versiones exactas comprobadas
 en Python 3.14.4. Para reproducirlas, se puede instalar ese archivo en lugar de `requirements.txt`.
 En otros intérpretes, las restricciones mínimas permiten resolver versiones compatibles.
 
-## Java por separado
+## Ejecutar Java por separado
 
 ```bash
 mvn -B -ntp -f java/pom.xml verify
-java -Djava.awt.headless=true -jar java/target/ape08.jar
+java -Djava.awt.headless=true -jar java/target/ape08.jar --salida resultados/demo_java
 java -jar java/target/ape08.jar --help
 ```
 
@@ -85,7 +95,7 @@ java -Djava.awt.headless=true -jar java/target/ape08.jar \
 
 Java genera sus propios CSV, metadatos y gráficas PNG mediante Java2D. El JAR usa solo el JDK
 durante la ejecución y funciona sin Python. JUnit es exclusivo de las pruebas.
-Desde un IDE, abre `java/pom.xml` con JDK 21 o superior y ejecuta `ec.edu.simulacion.ape08.App`.
+Sin opciones, el JAR guarda la corrida principal en `resultados/java`. Desde un IDE, abro `java/pom.xml` con JDK 21 o superior y ejecuto `ec.edu.simulacion.ape08.App`.
 
 ## Opciones compartidas
 
@@ -99,12 +109,11 @@ Desde un IDE, abre `java/pom.xml` con JDK 21 o superior y ejecuta `ec.edu.simula
 Los límites de cantidad y número de tasas son decisiones operativas. También se rechazan tasas
 cuyos momentos teóricos o transformaciones no sean representables en doble precisión.
 Las entradas inválidas terminan con código 2 y un mensaje. La configuración principal coincide
-con N y tasas de la guía; cambiar opciones permite experimentar, pero el PDF interpreta
-exclusivamente los parámetros principales y rechaza otras configuraciones.
+con N y tasas de la guía. Cambiar opciones permite experimentar; el PDF conservado interpreta exclusivamente los parámetros principales y no se actualiza al ejecutar los programas.
 
-## Método y decisiones matemáticas
+## Parámetros y decisiones del experimento
 
-Se conserva de APE 07 el **LCG MINSTD**, con semilla `123457`:
+Utilicé el generador congruencial lineal multiplicativo **MINSTD**, conservando de APE 07 los parámetros `a=16807`, `c=0`, `m=2147483647` y la semilla `123457`:
 
 ```text
 S(k+1) = 16807 · S(k) mod 2147483647
@@ -138,14 +147,21 @@ la comparación de tasas conserva los mismos límites en los ejes X e Y.
 
 ## Resultados obtenidos
 
-Valores comprobados con N = 10 000 y semilla 123457, coincidentes en ambos resúmenes:
+Valores exportados con N = 10 000 y semilla 123457, coincidentes en ambos resúmenes. Se conservan los decimales de los CSV:
 
-| Distribución | Media experimental | Varianza experimental | Error media % | Error varianza % |
-|---|---:|---:|---:|---:|
-| Uniforme | 0.501289376 | 0.083576497 | 0.257875 | 0.291796 |
-| Exponencial λ = 0.5 | 2.012795487 | 4.063892405 | 0.639774 | 1.597310 |
-| Exponencial λ = 1 | 1.006397744 | 1.015973101 | 0.639774 | 1.597310 |
-| Exponencial λ = 2 | 0.503198872 | 0.253993275 | 0.639774 | 1.597310 |
+| Distribución | Media experimental | Varianza experimental |
+|---|---:|---:|
+| Uniforme | 0.501289375803053 | 0.0835764968577711 |
+| Exponencial λ = 0.5 | 2.0127954870632134 | 4.063892404546688 |
+| Exponencial λ = 1 | 1.0063977435316067 | 1.015973101136672 |
+| Exponencial λ = 2 | 0.5031988717658034 | 0.253993275284168 |
+
+| Distribución | Error de la media (%) | Error de la varianza (%) |
+|---|---:|---:|
+| Uniforme | 0.2578751606105989 | 0.2917962293253362 |
+| Cada exponencial de la configuración principal | 0.6397743531606714 | 1.597310113667194 |
+
+Fuente: `resultados/python/resumen.csv` y `resultados/java/resumen.csv`.
 
 Los errores relativos coinciden entre tasas por el escalado de las mismas U. La similitud con la
 teoría es una comparación descriptiva de esta muestra, y no demuestra independencia o aleatoriedad
@@ -165,9 +181,8 @@ perfecta del LCG. No se garantiza que aumentar N reduzca cada error en cada corr
 | `.../resumen_ambos.csv` | Todas las estadísticas de ambos programas |
 | `.../primeros10.csv` | Primeras diez observaciones, también mostradas por consola |
 | `.../verificacion.json` | Cantidades verificadas, diferencias y tolerancias |
-| `.../informe.md` | Resultados, gráficas y preguntas en texto |
 | `resultados/revision/*.log` | Compilación, ejecución y pruebas |
-| `APE08-CoelloAnderson-U2-Simulacion.pdf` | Informe académico regenerable con identificación, método, resultados y respuestas |
+| `APE08-CoelloAnderson-U2-Simulacion.pdf` | Informe académico entregable con identificación, método, resultados y respuestas; se revisa por separado |
 
 Para comparar otra ejecución de ambos lenguajes:
 
@@ -181,20 +196,11 @@ intervalo de U, cada X, parámetros y resúmenes. Recalcula medias y varianzas c
 los archivos. Exige igualdad de estados y U; admite `rtol=2e-12`, `atol=0` para X, y `rtol=1e-10`,
 `atol=1e-11` para estadísticas. Las diferencias permitidas cubren redondeo entre bibliotecas,
 no errores de muestreo. Para la configuración principal verificó 10 000 filas y 30 000 X por lenguaje;
-la mayor diferencia absoluta entre X fue `1.11e-16`.
+la mayor diferencia absoluta entre X fue `1.1102230246251565e-16`.
 
-Para reconstruir solo el PDF desde los resultados principales existentes:
+Para volver a comparar solamente los resultados principales, ejecuto `.venv/bin/python -m ape08.comparacion` sin opciones. Las respuestas de control y el análisis del experimento están dentro del informe PDF.
 
-```bash
-.venv/bin/python scripts/generar_informe.py
-```
-
-El generador verifica de nuevo los datos, la huella de la guía y los parámetros principales antes
-de reemplazar el PDF. Usa DejaVu Serif de `/usr/share/fonts/truetype/dejavu/`; en otro sistema
-debe adaptarse esa ruta. No necesita volver a generar muestras ni supone que se ejecutaron las
-pruebas unitarias. La identificación procede del informe APE 07; las fechas y el título son de la guía 08.
-
-## MVC, POO y Strategy
+## Arquitectura MVC, POO y patrón Strategy
 
 ```mermaid
 flowchart LR
@@ -224,17 +230,13 @@ por distribución. `FuenteUniforme` permite inyectar un generador o una fuente c
 El punto de entrada construye las dependencias. Python utiliza `dataclass` y `Protocol`; Java,
 interfaces, `record` y clases con estado encapsulado. El modelo no importa vistas ni controladores.
 
-## Estructura
+## Estructura del código
 
 ```text
 08APE/
 ├── ape_guia simulacion semana 8 (Repaired).pdf
 ├── APE08-CoelloAnderson-U2-Simulacion.pdf
 ├── README.md
-├── docs/
-│   ├── ANALISIS_REQUISITOS.md
-│   ├── PREGUNTAS_CONTROL.md
-│   └── VERIFICACION.md
 ├── python/
 │   ├── pyproject.toml, requirements.txt, requirements-lock.txt
 │   ├── src/ape08/{modelo,vista,controlador,comparacion,__main__}.py
@@ -243,11 +245,10 @@ interfaces, `record` y clases con estado encapsulado. El modelo no importa vista
 │   ├── pom.xml
 │   └── src/{main,test}/java/ec/edu/simulacion/ape08/
 ├── scripts/{preparar,ejecutar,verificar}.sh
-├── scripts/generar_informe.py
 └── resultados/                 # Regenerable, excluido de Git
 ```
 
-## Pruebas y solución de problemas
+## Pruebas, alcance y errores frecuentes
 
 ```bash
 bash scripts/verificar.sh
@@ -259,7 +260,17 @@ reproducibilidad, escalado por λ, ejecución real de ambos programas con otros 
 con espacios, y rechazo de muestras o estadísticas manipuladas. La integración requiere el JAR;
 si falta, falla y no se presenta como una prueba omitida exitosa.
 
+La integración ejecuta ambos programas con 257 observaciones, semilla 321 y tasas 0.25, 1 y 3, utilizando una ruta con espacios. Para ejecutar solamente las pruebas, después de preparar el entorno:
+
+```bash
+mvn -B -ntp -f java/pom.xml verify
+.venv/bin/python -m unittest discover -s python/tests -v
+```
+
+La verificación respalda la configuración principal y los casos ejecutados. Quedan limitaciones conocidas: la comprobación automática de PNG solo revisa su cabecera; la tolerancia absoluta de las estadísticas puede admitir errores cuando los momentos son muy pequeños; y tasas extremas, como `1e-153`, pueden desbordar la acumulación de varianza. Python acepta la última opción repetida y Java la rechaza. Estos casos no se presentan como corregidos ni como cubiertos por una garantía general de funcionamiento.
+
 - `No module named ape08`: prepara el proyecto y usa el intérprete de `.venv`.
+- `Could not open requirements file`: desde `08APE`, utiliza `-r python/requirements.txt`.
 - Falta `muestras.csv`: ejecuta ambos experimentos antes de comparar.
 - `release version 21 not supported`: configura Maven con JDK 21 o superior; revisa `mvn -version`.
 - Parámetros diferentes: ejecuta ambos programas con la misma semilla, cantidad y tasas en igual orden.
@@ -267,7 +278,13 @@ si falta, falla y no se presenta como una prueba omitida exitosa.
   Una vez preparado, los experimentos y verificaciones no utilizan servicios externos.
 - No aparecen ventanas: las gráficas se guardan como PNG; se abren con un visor de imágenes.
 
-## Declaración de uso de IA
+## Enlaces y procedencia
+
+- [Repositorio de la práctica en GitHub](https://github.com/AndersonC15/Simulacion/tree/main/02Unidad/08APE).
+- [Informe académico](APE08-CoelloAnderson-U2-Simulacion.pdf).
+- [Guía original](ape_guia%20simulacion%20semana%208%20%28Repaired%29.pdf).
+
+La guía cita las diapositivas de la semana 8, que no están disponibles en esta carpeta. El contenido se sustenta en la guía, el código y los resultados comprobados.
 
 Codex inspeccionó la guía y las APE anteriores, implementó esta solución y ejecutó las comprobaciones
 descritas. Las conclusiones numéricas proceden de los archivos generados. El estudiante debe revisar
