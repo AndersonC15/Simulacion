@@ -9,4 +9,4 @@ mvn -B -ntp -f java/pom.xml package -DskipTests > resultados/revision/compilacio
 .venv/bin/python -m ape08 | tee resultados/revision/ejecucion_python.log
 java -Djava.awt.headless=true -jar java/target/ape08.jar | tee resultados/revision/ejecucion_java.log
 .venv/bin/python -m ape08.comparacion | tee resultados/revision/comparacion.log
-.venv/bin/python scripts/generar_informe.py
+echo 'Experimentos y comparación completos. Resultados en resultados/.'
