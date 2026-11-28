@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ape09-aceptacion-rechazo"
+version = "1.0.0"
+description = "Experimento MVC de aceptación-rechazo de Von Neumann"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8", "scipy>=1.12"]
+
+[project.scripts]
+ape09 = "ape09.__main__:main"
+ape09-comparar = "ape09.comparacion:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
