@@ -17,7 +17,7 @@ public class Main {
                 }
             }
             Controlador.ejecutar(cantidad,semilla,salida);
-            System.out.println("CSV y graficos: "+salida.toAbsolutePath());
+            System.out.println("\nCSV, resumen y graficos en: "+salida);
         } catch (IllegalArgumentException | IOException | SecurityException e) {
             System.err.println("No se pudo ejecutar: "+e.getMessage()); System.exit(1);
         }
