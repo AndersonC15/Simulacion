@@ -6,6 +6,8 @@
 - **Anderson Coello**
 - **Steven Jumbo**
 - **Yandri Piscocama**
+- **Pedro Jimenez**
+
 
 Carrera de Computación — Universidad Nacional de Loja.
 
