@@ -10,7 +10,7 @@ Organicé ambos programas con **MVC y POO**. Utilicé **Strategy** para separar 
 
 El informe está en [APE08-CoelloAnderson-U2-Simulacion.pdf](APE08-CoelloAnderson-U2-Simulacion.pdf). Sigue el formato de los informes anteriores: encabezado institucional, identificación, objetivos, materiales, herramientas, metodología, resultados, siete preguntas de control, conclusiones, bibliografía y anexos.
 
-La fuente de los requisitos y de los datos académicos es la [guía original de la práctica 008](ape_guia%20simulacion%20semana%208%20%28Repaired%29.pdf). Las fechas de la práctica son **19 y 20 de noviembre de 2026**.
+ Las fechas de la práctica son **19 y 20 de noviembre de 2026**.
 
 El PDF es un documento entregable conservado en la raíz de `08APE`. Los scripts actuales generan y verifican los experimentos; **no reconstruyen ni actualizan el informe PDF**. Si cambio los parámetros o el contenido del proyecto, debo revisar el informe por separado.
 
@@ -234,7 +234,6 @@ interfaces, `record` y clases con estado encapsulado. El modelo no importa vista
 
 ```text
 08APE/
-├── ape_guia simulacion semana 8 (Repaired).pdf
 ├── APE08-CoelloAnderson-U2-Simulacion.pdf
 ├── README.md
 ├── python/
@@ -282,7 +281,6 @@ La verificación respalda la configuración principal y los casos ejecutados. Qu
 
 - [Repositorio de la práctica en GitHub](https://github.com/AndersonC15/Simulacion/tree/main/02Unidad/08APE).
 - [Informe académico](APE08-CoelloAnderson-U2-Simulacion.pdf).
-- [Guía original](ape_guia%20simulacion%20semana%208%20%28Repaired%29.pdf).
 
 La guía cita las diapositivas de la semana 8, que no están disponibles en esta carpeta. El contenido se sustenta en la guía, el código y los resultados comprobados.
 
