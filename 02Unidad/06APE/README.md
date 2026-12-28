@@ -1,35 +1,73 @@
 # APE 06 — Validación estadística de números pseudoaleatorios
 
-Práctica de Simulación de quinto ciclo. Dos programas independientes, en **Python y Java**, implementan el LCG y las pruebas de Chi-cuadrado, Kolmogorov–Smirnov y rachas. Se comparan sus secuencias completas y se genera la tabla de estimación de π y tiempos solicitada en la guía.
+Práctica de Simulación que implementa un generador congruencial lineal (LCG) y aplica pruebas estadísticas a sus secuencias. Incluye versiones independientes en Python y Java, una comparación entre sus resultados y un benchmark para estimar π.
 
-## Informe para entregar
+El informe académico para la entrega está en [APE06-CoelloAnderson-U2-Simulacion.pdf](APE06-CoelloAnderson-U2-Simulacion.pdf). La ejecución también genera un informe técnico con resultados actuales en `resultados/comparacion/informe.pdf`.
 
-El informe académico está en [APE06-CoelloAnderson-U2-Simulacion.pdf](APE06-CoelloAnderson-U2-Simulacion.pdf), en la raíz del proyecto y fuera de la carpeta de resultados excluida de Git. Sigue el formato institucional de los informes anteriores: encabezado de la UNL, identificación, objetivos, materiales, metodología, resultados con tablas y gráficas, preguntas de control, conclusiones, bibliografía y anexos. Incluye el nombre verificado del estudiante y los datos de la guía 006.
+## Qué hace el proyecto
 
-Para regenerarlo después de ejecutar y verificar ambos programas:
+Para cada generador configurado, el programa produce una secuencia y calcula estadísticas descriptivas. Luego ejecuta:
+
+- **Chi-cuadrado**, para comparar las frecuencias observadas con las esperadas en diez intervalos.
+- **Kolmogorov–Smirnov**, para comparar la distribución empírica con la uniforme.
+- **Rachas**, para analizar la secuencia respecto a su mediana.
+- **Estimación Monte Carlo de π**, mediante puntos dentro y fuera de un cuarto de círculo, y registra los tiempos medidos.
+
+Las pruebas no demuestran por sí solas que una secuencia sea completamente aleatoria o independiente. No rechazar una hipótesis nula tampoco prueba esas propiedades.
+
+Python y Java leen los mismos parámetros de `config/generadores.csv`. La comparación comprueba las secuencias, estadísticas, decisiones de las pruebas y resultados del benchmark. El modelo implementa los cálculos; el controlador coordina la ejecución; las vistas presentan y guardan los resultados. Las pruebas estadísticas usan una interfaz común para poder incorporarlas al servicio de simulación.
+
+## Requisitos
+
+- **Python 3.12 o superior**, con `venv` y `pip`.
+- **Maven**.
+- **JDK 25 o superior** para compilar Java. El proyecto configura `maven.compiler.release=25`.
+- Bash, una terminal y conexión a Internet la primera vez que falten dependencias.
+
+Los scripts están preparados para Bash en Linux. En macOS, usa Bash y ten instalado un JDK 25 o superior. El instalador automático de Temurin contempla Linux. En Windows, ejecuta el proyecto desde WSL 2 con Bash y las herramientas instaladas dentro de WSL; los scripts no tienen una versión nativa de PowerShell.
+
+Si no se encuentra un JDK compatible, `scripts/preparar.sh` descarga Eclipse Temurin en `06APE/.tools/jdk-25` y valida el SHA-256 publicado por Adoptium. Esa carpeta es local y está excluida de Git; no se cambia la instalación global de Java. También se puede indicar un JDK instalado con `APE_JDK`.
+
+## Preparar, ejecutar y verificar todo
+
+Abre una terminal en la carpeta `06APE` y ejecuta los comandos **en orden**:
 
 ```bash
-python/.venv/bin/python scripts/generar_informe.py
+bash scripts/preparar.sh
+bash scripts/ejecutar_todo.sh
+bash scripts/verificar.sh
 ```
 
-El generador lee los resultados existentes, compara nuevamente las secuencias y exige las tres configuraciones documentadas, N=10 000, alfa=0.05, los cuatro tamaños de la guía y cinco mediciones por caso. También comprueba las medianas frente a los tiempos individuales y lee los registros de pytest y Maven; no vuelve a ejecutar las pruebas ni los benchmarks. Si cambian los parámetros de las configuraciones, requiere revisar el análisis académico. Para la tipografía utiliza Times New Roman o, como alternativa, DejaVu Serif instalada en el sistema. La procedencia del encabezado se documenta en [docs/recursos/README.md](docs/recursos/README.md).
-
-## Preparar y ejecutar
-
-Requisitos: **Python >= 3.12, JDK 25 y Maven**. El `pom.xml` está configurado con `release=25`. En este equipo Java 25 tenía solamente el entorno de ejecución, mientras el compilador predeterminado era 21. `preparar.sh` resuelve esto instalando un JDK Temurin local en `.tools/jdk-25` si no encuentra un compilador compatible. Verifica el SHA-256 de la descarga y no cambia el Java del sistema. Se requiere conexión durante la preparación; los experimentos posteriores se ejecutan localmente.
-
-Desde esta carpeta (`02Unidad/06APE`):
+También puedes detener la secuencia ante el primer error usando `&&`:
 
 ```bash
-./scripts/preparar.sh
-./scripts/ejecutar_todo.sh
+bash scripts/preparar.sh && bash scripts/ejecutar_todo.sh && bash scripts/verificar.sh
 ```
 
-`preparar.sh` crea `python/.venv`, instala las versiones de `requirements.txt`, registra el paquete Python y compila/verifica Java con Maven. `ejecutar_todo.sh` ejecuta los dos programas, mide π para los cuatro tamaños de la guía, compara los resultados y crea el informe. Los scripts resuelven su ubicación y también pueden invocarse desde otra carpeta.
+Qué hace cada script:
 
-La ejecución completa genera el informe técnico automático **`resultados/comparacion/informe.pdf`** y su versión `informe.md`. El informe académico para entregar es el PDF de la raíz indicado arriba; se regenera con su comando propio.
+1. **`preparar.sh`** comprueba Python, Java y Maven; selecciona o instala el JDK compatible; crea `python/.venv`; instala las dependencias de Python y el paquete; y ejecuta `mvn verify` para compilar Java y correr sus pruebas.
+2. **`ejecutar_todo.sh`** ejecuta la validación estadística y el benchmark en Python y Java, compara ambos resultados y genera el informe técnico en PDF y Markdown.
+3. **`verificar.sh`** vuelve a ejecutar las pruebas Maven/JUnit y pytest, y compara los resultados existentes. Debe ejecutarse después de `ejecutar_todo.sh` para verificar la equivalencia de ambos lenguajes.
+
+Los scripts localizan la carpeta del proyecto por su propia ubicación. Las rutas de configuración y salida de los comandos individuales, en cambio, se interpretan desde el directorio actual; para los ejemplos siguientes, ejecuta los comandos desde `06APE`.
 
 ## Ejecutar Python por separado
+
+Después de preparar el proyecto:
+
+```bash
+python/.venv/bin/python -m ape06 ejecutar
+python/.venv/bin/python -m ape06 benchmark
+```
+
+El primer comando realiza la validación estadística; el segundo estima π y mide los tiempos. Para ver las opciones:
+
+```bash
+python/.venv/bin/python -m ape06 --help
+```
+
+También puedes activar el entorno. En Bash:
 
 ```bash
 source python/.venv/bin/activate
@@ -38,120 +76,156 @@ ape06 benchmark
 deactivate
 ```
 
-Sin activar el entorno:
+En fish, el archivo de activación tiene extensión `.fish`:
 
-```bash
-python/.venv/bin/python -m ape06 ejecutar
-python/.venv/bin/python -m ape06 benchmark
+```fish
+source python/.venv/bin/activate.fish
+ape06 ejecutar
+ape06 benchmark
+deactivate
 ```
-
-El proyecto usa estructura `src`, `pyproject.toml`, un punto de entrada instalable y pruebas con pytest. `requirements.txt` fija también las dependencias transitivas del entorno verificado.
 
 ## Ejecutar Java por separado
 
+Después de preparar el proyecto, desde `06APE`:
+
 ```bash
-./scripts/preparar.sh
-./scripts/java.sh ejecutar
-./scripts/java.sh benchmark
+bash scripts/java.sh ejecutar
+bash scripts/java.sh benchmark
 ```
 
-El JAR incluye sus dependencias. **Java genera sus CSV, JSON y gráficas PNG con Java2D sin ejecutar Python ni necesitar una pantalla.** Maven conserva la estructura `src/main/java` y `src/test/java`. Con el JDK local también puedes usar `.tools/jdk-25/bin/java -jar java/target/ape06.jar ejecutar` o `JAVA_HOME="$PWD/.tools/jdk-25" mvn -f java/pom.xml verify`. Los scripts admiten `APE_JDK=/ruta/al/jdk` para otra instalación.
+`java.sh` ejecuta el JAR compilado y pasa sus argumentos al programa. Para mostrar la ayuda:
 
-## Opciones compartidas
+```bash
+bash scripts/java.sh --help
+```
 
-| Opción | Valor predeterminado | Uso |
+El JAR está en `java/target/ape06.jar` e incluye las dependencias de ejecución. Java genera sus propios CSV, JSON y PNG; no necesita Python para correr.
+
+## Configuración y opciones
+
+La configuración inicial está en `config/generadores.csv`:
+
+| Nombre | Semilla | a | c | m |
+|---|---:|---:|---:|---:|
+| `minstd` | 123457 | 16807 | 0 | 2147483647 |
+| `glibc` | 1 | 1103515245 | 12345 | 4294967296 |
+| `zx81` | 1 | 75 | 74 | 131073 |
+
+Las opciones de `ejecutar` y `benchmark` son:
+
+| Opción | Predeterminado | Descripción |
 |---|---|---|
-| `--config` | `config/generadores.csv` | Parámetros de los experimentos |
-| `--generadores` | `minstd,glibc,zx81` | Selección separada por comas |
-| `--salida` | `resultados/python` o `resultados/java` | Carpeta de resultados |
-| `--n` | `10000` | Valores de la muestra de validación; mínimo 50 |
-| `--alfa` | `0.05` | Significancia de las pruebas |
-| `--tamanos` | `1000,10000,100000,1000000` | **Puntos** para estimar π |
-| `--repeticiones` | `5` | Mediciones de tiempo por tamaño |
+| `--config` | `config/generadores.csv` | Archivo CSV de parámetros LCG. |
+| `--generadores` | `minstd,glibc,zx81` | Nombres a ejecutar, separados por comas. |
+| `--salida` | `resultados/python` o `resultados/java` | Carpeta de resultados del programa. |
+| `--n` | `10000` | Valores de cada muestra de validación; mínimo 50. |
+| `--alfa` | `0.05` | Nivel de significancia; debe estar entre 0 y 1. |
+| `--tamanos` | `1000,10000,100000,1000000` | Cantidades de puntos para estimar π. |
+| `--repeticiones` | `5` | Mediciones por tamaño; mínimo 1. |
 
-Ejemplo equivalente en ambos lenguajes:
+Ejemplo: ejecutar solo `minstd` y guardar los resultados en otra carpeta:
 
 ```bash
-python/.venv/bin/python -m ape06 ejecutar --generadores minstd --n 10000 --alfa 0.05 --salida resultados/python_individual
-./scripts/java.sh ejecutar --generadores minstd --n 10000 --alfa 0.05 --salida resultados/java_individual
+python/.venv/bin/python -m ape06 ejecutar \
+  --generadores minstd --n 10000 --alfa 0.05 \
+  --salida resultados/python_minstd
+
+bash scripts/java.sh ejecutar \
+  --generadores minstd --n 10000 --alfa 0.05 \
+  --salida resultados/java_minstd
 ```
 
-Los comandos individuales usan rutas relativas al directorio actual. Usa rutas absolutas en `--config` y `--salida` si ejecutas desde otra ubicación.
+Para repetir con parámetros personalizados, agrega una fila al CSV con un nombre propio y selecciónala con `--generadores`. La semilla, `a` y `c` deben estar en el rango `0 <= valor < m`; `m` debe ser positivo y no mayor que `2^53`. Los comandos reemplazan archivos que tengan los mismos nombres en la carpeta de salida. Usa otra ruta en `--salida` si quieres conservar una ejecución anterior.
 
-Para probar otra semilla o combinación de parámetros, añade una fila con nombre distinto al CSV y selecciónala con `--generadores`. Los parámetros son enteros y deben cumplir `0 <= semilla,a,c < m`. Se admite `1 <= m <= 2^53`: es una restricción de representación en `double`, no un teorema sobre el LCG. Java cambia a `BigInteger` si el producto no cabe en `long`. La semilla cero en un LCG multiplicativo se permite y produce la degeneración correspondiente; no se oculta ese resultado.
+Si usas un JDK 25 o superior instalado fuera del proyecto, selecciona su carpeta raíz. En Bash, antes de ejecutar los scripts:
 
-## Comparación e informe
+```bash
+export APE_JDK="/ruta/al/jdk-25"
+bash scripts/preparar.sh
+```
 
-Después de ejecutar **validación y benchmark en ambos lenguajes**:
+En fish:
+
+```fish
+set -gx APE_JDK /ruta/al/jdk-25
+bash scripts/preparar.sh
+```
+
+Mantén esa variable definida también al ejecutar los scripts Java y de verificación si el JDK no está en `PATH`.
+
+## Comparar resultados y regenerar el informe técnico
+
+Después de ejecutar la validación y el benchmark en **ambos lenguajes**, puedes correr solo el comparador:
 
 ```bash
 python/.venv/bin/python -m ape06.controlador.entrega
 ```
 
-También se instala el comando `ape06-comparar`. Acepta `--python`, `--java` y `--salida` para indicar otras carpetas. La comparación rechaza diferencias en parámetros, longitud, recurrencia, estados, normalización, frecuencias, estadísticos, decisiones o resultados de π. Se comparan **todas las filas**, no solamente las primeras diez.
+Este comando verifica los resultados y crea `resultados/comparacion/informe.pdf` y `informe.md`. El comando instalado equivalente es `ape06-comparar`. El comparador acepta `--python`, `--java` y `--salida` para indicar otras carpetas.
 
-| Archivo | Contenido |
+## Resultados
+
+La ejecución completa guarda los archivos en `resultados/`:
+
+| Ruta | Contenido |
 |---|---|
-| `resultados/{python,java}/<generador>/secuencia.csv` | Posición, estado entero y valor normalizado de los 10 000 datos |
-| `.../frecuencias.csv` | Diez intervalos, Oi, Ei y aportes a Chi-cuadrado |
-| `.../ks_ordenados.csv` | Todos los datos ordenados, FDE izquierda/derecha y diferencias |
-| `.../analisis.json` | Parámetros, estadística descriptiva, pruebas, críticos, valores p y decisiones |
-| `.../histograma.png` | Observadas frente a esperadas |
-| `.../acumulada.png` | FDE completa frente a F(u)=u, con distancia D |
-| `.../pares.png` | Hasta 4 000 pares consecutivos, como en Semana 5 |
-| `resultados/{python,java}/resumen.csv` | Comparación de las tres pruebas y configuraciones |
-| `.../benchmark.csv` y `.../tiempos.csv` | π, error, medianas y todas las mediciones individuales |
-| `.../entorno_*.json` | Versión del lenguaje, sistema y reloj usado |
-| `resultados/comparacion/secuencia_*.csv` | Comparación fila por fila entre lenguajes |
-| `.../tabla_guia.csv` | N, π estimado, error y tiempos Python/Java por configuración |
-| `.../verificacion.json` | Cantidades comparadas y tolerancias numéricas |
-| `.../informe.pdf` e `.../informe.md` | Metodología, resultados reales, gráficas, conclusiones y preguntas de control |
-| `.../comparacion_rendimiento.png` | Error de π y comparación de los tiempos medidos |
+| `resultados/python/<generador>/` y `resultados/java/<generador>/` | Secuencia completa, datos ordenados para KS, frecuencias, análisis JSON e histogramas/gráficas PNG. |
+| `resultados/{python,java}/resumen.csv` | Resultados de Chi-cuadrado, KS y rachas para cada generador. |
+| `resultados/{python,java}/benchmark.csv` | Estimaciones de π, errores y medianas de tiempo. |
+| `resultados/{python,java}/tiempos.csv` | Tiempos de cada repetición. |
+| `resultados/comparacion/secuencia_*.csv` | Comparación fila por fila entre Python y Java. |
+| `resultados/comparacion/tabla_guia.csv` | Comparación de estimaciones de π y tiempos. |
+| `resultados/comparacion/verificacion.json` | Resumen de la verificación numérica. |
+| `resultados/comparacion/informe.pdf` y `informe.md` | Informe técnico generado desde la ejecución. |
+| `resultados/revision/` | Registros de Maven, pytest y comparación creados por `verificar.sh`. |
 
-Los resultados se sobrescriben al repetir un comando con la misma carpeta de salida. Para conservar una ejecución, utiliza otra carpeta. No mezcles ejecuciones con parámetros distintos; usa carpetas nuevas al cambiar los nombres seleccionados, porque los directorios de generadores anteriores se conservan.
+Los resultados y herramientas locales (`resultados/`, `.tools/`, el entorno Python y `java/target/`) están excluidos de Git. El código, configuración y documentación permanecen en el proyecto.
 
-## Arquitectura y diseño
+## Pruebas
+
+Para ejecutar la verificación completa, primero genera resultados con `bash scripts/ejecutar_todo.sh` y luego ejecuta:
+
+```bash
+bash scripts/verificar.sh
+```
+
+También puedes correr cada suite por separado:
+
+```bash
+# Python
+python/.venv/bin/python -m pytest -q python/tests
+
+# Java
+JAVA_HOME="$PWD/.tools/jdk-25" mvn -B -ntp -f java/pom.xml verify
+```
+
+El flujo verificado en este proyecto pasó **32 pruebas Python**, **19 pruebas JUnit** y comparó correctamente **30 000 valores** y **12 estimaciones de π**. Estos conteos describen la versión comprobada y pueden cambiar si se modifica la suite.
+
+## Estructura
 
 ```text
 06APE/
-├── config/generadores.csv
+├── config/generadores.csv       # Configuraciones LCG
 ├── python/
-│   ├── pyproject.toml, requirements.txt, .venv/
-│   ├── src/ape06/
-│   │   ├── modelo/          # LCG, Strategy, pruebas y experimentos
-│   │   ├── vista/           # Consola, Matplotlib e informe
-│   │   ├── controlador/     # Coordinación y entrega
-│   │   └── infraestructura/ # CSV, JSON y comparación de archivos
+│   ├── pyproject.toml
+│   ├── requirements.txt
+│   ├── src/ape06/               # Modelo, vistas, controladores e infraestructura
 │   └── tests/
 ├── java/
 │   ├── pom.xml
-│   └── src/{main,test}/java/ec/edu/simulacion/ape06/
-├── scripts/
-└── docs/
+│   └── src/main, src/test/      # Aplicación y pruebas JUnit
+├── scripts/                     # Preparación, ejecución, JDK y verificación
+├── resultados/                  # Se genera al ejecutar; ignorado por Git
+└── APE06-CoelloAnderson-U2-Simulacion.pdf
 ```
 
-**MVC:** el modelo calcula y valida; las vistas presentan; el controlador coordina. La persistencia está separada. El modelo no importa vistas ni controladores. **Strategy** es el patrón principal: `PruebaEstadistica` define el contrato y Chi-cuadrado, KS y rachas lo implementan. `ServicioSimulacion` recibe la colección de estrategias desde el punto de entrada; no tiene un `if` para cada prueba.
+## Problemas frecuentes
 
-La separación aplica responsabilidad única; el contrato permite añadir otra prueba sin modificar el servicio y evita una interfaz enorme. Las dependencias se proporcionan por constructor. Se usan clases pequeñas, nombres del dominio y objetos de resultados para compartir los datos entre capas. No se necesita Spring, una base de datos ni un servidor para esta práctica.
-
-## Verificación
-
-```bash
-./scripts/verificar.sh
-```
-
-Ejecuta pytest, las verificaciones Maven/JUnit y la comparación de los resultados existentes. Si todavía no existen resultados, primero ejecuta `ejecutar_todo.sh`. Las pruebas de integración Python invocan el JAR real cuando ya está construido; si falta Java/JAR, pytest informa ese caso como omitido y **no** se debe interpretar como una verificación de equivalencia completa.
-
-Las cinco revisiones solicitadas y sus evidencias se registran en [docs/REVISIONES.md](docs/REVISIONES.md). El alcance, fórmulas, preguntas de control y decisiones no especificadas por la guía están en [docs/BASE_ACADEMICA.md](docs/BASE_ACADEMICA.md).
-
-## Interpretación y decisiones importantes
-
-- Significancia predeterminada: **0.05**; diez intervalos y nueve grados de libertad.
-- KS calcula D+ y D−. Su **valor p es asintótico**, con el mismo método en ambos lenguajes. Se distingue del método exacto para N finito; no se atribuyen cifras prefijadas a los experimentos.
-- Rachas conserva el orden original, descarta e informa los empates con la mediana y requiere `n1,n2 > 10` para usar la aproximación normal. El umbral bilateral a 0.05 es aproximadamente **1.96**, que las diapositivas redondean a 2.
-- La guía pide π sin indicar un algoritmo. Se adopta explícitamente Monte Carlo por cuarto de círculo: `pi = 4*dentro/N`, `error = abs(pi - math.pi)`. N son puntos, por lo que se consumen **2N valores consecutivos del LCG**. Es una decisión adicional para completar la tabla, no una fórmula proporcionada en las diapositivas.
-- Cada medición reinicia la semilla. Hay tres calentamientos, cinco repeticiones y se informa la mediana; no se incluyen archivos, gráficas ni impresiones. Estas repeticiones miden rendimiento, no son muestras aleatorias independientes.
-- ZX81 no se obliga a fallar. Las conclusiones se basan en lo calculado, aunque una configuración descrita como deficiente supere estas pruebas con una muestra particular.
-- No rechazar H0 no prueba aleatoriedad, independencia completa ni idoneidad para cualquier simulación. No se ejecutan poker, serial formal, Diehard ni TestU01; la guía no define esas actividades.
-
-La guía no contiene una rúbrica con puntajes. Este proyecto documenta el cumplimiento y sus evidencias; la calificación corresponde al docente.
+- **`No module named ape06` o `ape06: command not found`:** ejecuta `bash scripts/preparar.sh` y usa `python/.venv/bin/python`, o activa el entorno con el comando correspondiente a tu shell.
+- **`No se pudo preparar el JDK`:** comprueba la conexión a Internet. También puedes instalar JDK 25 o superior y definir `APE_JDK` con la ruta a su carpeta raíz.
+- **`El JDK seleccionado no admite la version requerida`:** selecciona un JDK que incluya `javac` 25 o superior; un JRE no basta para compilar.
+- **`Primero ejecuta ./scripts/preparar.sh`:** compila y prepara el proyecto antes de invocar `java.sh` o `ejecutar_todo.sh`.
+- **La comparación informa archivos ausentes:** ejecuta primero `bash scripts/ejecutar_todo.sh` para crear resultados de ambos lenguajes.
+- **La comparación detecta valores distintos:** no edites los CSV; repite la ejecución completa con la misma configuración y revisa `config/generadores.csv`.
+- **No puede escribir resultados:** verifica que `06APE` permita escritura y que la ruta de `--salida` sea válida.
