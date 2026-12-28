@@ -5,7 +5,7 @@
 El proyecto implementa la práctica en **Python y Java**, con MVC, POO, estrategias para las distribuciones e inyección de dependencias. Ambos programas generan candidatos, deciden cuáles aceptar y exportan CSV, estadísticas y gráficas PNG.
 
 - [Informe académico](APE09-CoelloAnderson-U2-Simulacion.pdf): utiliza la plantilla del APE08, con el logo UNL, encabezado institucional, tabla de identificación, tipografía Times y secciones académicas. Incluye el fundamento, resultados, gráficas, ocho preguntas de control y bibliografía.
-- [Guía original](ape_guia%20simulacion%20semana%209.pdf): enunciado de la práctica del **26 y 27 de noviembre de 2026**.
+- La práctica corresponde a la guía de la semana 9, con fechas **26 y 27 de noviembre de 2026**.
 - [Notebook](notebooks/APE09.ipynb): explicación ejecutable que reutiliza el modelo Python.
 
 ## 1. Cómo ejecutar el proyecto
@@ -37,7 +37,7 @@ bash scripts/ejecutar.sh
 
 El script recompila Java, por lo que también reconstruye `java/target` si lo eliminaste. No necesitas activar manualmente el entorno virtual: los scripts utilizan `.venv/bin/python`.
 
-### Pruebas completas y actualización del informe
+### Pruebas completas
 
 Después de ejecutar los experimentos:
 
@@ -45,7 +45,7 @@ Después de ejecutar los experimentos:
 bash scripts/verificar.sh
 ```
 
-Este paso ejecuta las pruebas Java y Python, verifica los archivos de ambos lenguajes, ejecuta el notebook y **regenera el PDF del informe**. Para obtener únicamente los resultados de la simulación, basta `ejecutar.sh`; `verificar.sh` añade la revisión completa y el documento actualizado.
+Este paso ejecuta las pruebas Java y Python, verifica los archivos de ambos lenguajes y ejecuta el notebook. No crea ni modifica el informe académico existente en la raíz de `09APE`.
 
 Los scripts se detienen si un paso falla. Los registros se guardan en `resultados/revision/`. También puedes invocarlos mediante una ruta absoluta porque resuelven la ubicación de `09APE` desde el propio script.
 
@@ -67,7 +67,7 @@ javac -version
 mvn -version
 ```
 
-Las dependencias Python están en [python/requirements.txt](python/requirements.txt): NumPy, Matplotlib y SciPy para cálculo de referencia y presentación; ReportLab para el PDF; bibliotecas de Jupyter para ejecutar el notebook; y setuptools para instalar el paquete. El modelo matemático utiliza la biblioteca estándar.
+Las dependencias Python están en [python/requirements.txt](python/requirements.txt): NumPy, Matplotlib y SciPy para cálculo de referencia y presentación; bibliotecas de Jupyter para ejecutar el notebook; y setuptools para instalar el paquete. El modelo matemático utiliza la biblioteca estándar.
 
 [python/requirements-lock.txt](python/requirements-lock.txt) conserva las versiones exactas verificadas con Python 3.14.4. Puede instalarse en lugar de `requirements.txt` con un intérprete compatible. El archivo general permite resolver dependencias para otras versiones admitidas de Python.
 
@@ -212,23 +212,21 @@ Para comparar de nuevo los resultados principales:
 
 El comparador reconstruye MINSTD, verifica todas las filas y decisiones y recalcula momentos con NumPy. SciPy proporciona referencias beta y el diagnóstico KS. También comprueba las huellas y decodifica los PNG completos. Exige igualdad de V, U y decisiones; admite `rtol=4e-15, atol=0` para X/razón y `rtol=2e-12, atol=2e-15` para momentos.
 
-Para ejecutar el notebook y regenerar el informe, después de los experimentos y las pruebas:
+Para ejecutar solo el notebook, después de preparar el proyecto:
 
 ```bash
 .venv/bin/python scripts/verificar_notebook.py
-.venv/bin/python scripts/generar_informe.py
 ```
 
 Puedes abrir el notebook en VS Code/Jupyter seleccionando el intérprete de `.venv` de **09APE**. Su salida se guarda en `resultados/notebook`. El verificador automático utiliza un kernel local y registra su configuración en `.cache`, sin instalar kernels globales.
 
-El generador del PDF lee los CSV auditados y las evidencias de pruebas y notebook. Usa la plantilla del APE08 y el logo original extraído de ese PDF, conservado en `scripts/recursos/logo_unl.png`. **Conserva este recurso para regenerar el informe.** No es necesario tener la carpeta APE08 junto al proyecto durante la ejecución. Se usa Times New Roman si está disponible y Times del PDF como alternativa.
+El informe académico entregable ya está en `APE09-CoelloAnderson-U2-Simulacion.pdf`. Los scripts de esta carpeta no generan ni modifican ese PDF.
 
 ## 8. Estructura y archivos regenerables
 
 ```text
 09APE/
 ├── README.md
-├── ape_guia simulacion semana 9.pdf
 ├── APE09-CoelloAnderson-U2-Simulacion.pdf
 ├── python/
 │   ├── pyproject.toml, requirements.txt, requirements-lock.txt
@@ -240,8 +238,7 @@ El generador del PDF lee los CSV auditados y las evidencias de pruebas y noteboo
 ├── notebooks/APE09.ipynb
 ├── scripts/
 │   ├── preparar.sh, ejecutar.sh, verificar.sh
-│   ├── verificar_python.py, verificar_notebook.py, generar_informe.py
-│   └── recursos/logo_unl.png
+│   ├── verificar_python.py, verificar_notebook.py
 └── resultados/                    # Se genera al ejecutar
 ```
 
@@ -257,7 +254,7 @@ Puedes reconstruir los siguientes directorios si los eliminas:
 | `resultados/` | `ejecutar.sh` genera simulaciones; `verificar.sh` añade evidencias y notebook |
 | `__pycache__/` | Python lo crea al importar los módulos |
 
-Estos directorios están excluidos de Git. Para reconstruir el proyecto conserva el código fuente, los archivos de dependencias, los scripts, el notebook y el recurso del logo. La guía es la fuente académica y el PDF es el entregable. El análisis y las respuestas están en el informe; las instrucciones de uso están en este README.
+Estos directorios están excluidos de Git. Para reconstruir el proyecto conserva el código fuente, los archivos de dependencias, los scripts y el notebook. La guía de la semana 9 es la fuente académica; el informe PDF existente es el entregable. El análisis y las respuestas están en el informe; las instrucciones de uso están en este README.
 
 ## 9. Problemas frecuentes
 
@@ -265,7 +262,7 @@ Estos directorios están excluidos de Git. Para reconstruir el proyecto conserva
 - **No se encuentra requirements:** dentro de `09APE`, el archivo es `python/requirements.txt`.
 - **`release version 21 not supported`:** configura Maven con JDK 21 o superior y comprueba `mvn -version`.
 - **Faltan CSV o metadatos:** ejecuta primero `bash scripts/ejecutar.sh`.
-- **Faltan evidencias para el informe:** ejecuta `bash scripts/verificar.sh` después de generar las simulaciones.
+- **Faltan evidencias de pruebas o notebook:** ejecuta `bash scripts/verificar.sh` después de generar las simulaciones.
 - **Error de huella o parámetros distintos:** vuelve a ejecutar ambos programas con los mismos parámetros y sin editar los CSV.
 - **Jupyter no puede iniciar el kernel:** necesita comunicación local entre cliente y kernel; revisa las restricciones del entorno.
 - **No se puede escribir la salida:** comprueba que la ruta corresponda a una carpeta y tengas permisos de escritura.

@@ -9,5 +9,4 @@ mvn -B -ntp -f java/pom.xml verify 2>&1 | tee resultados/revision/java.log
 .venv/bin/python scripts/verificar_python.py 2>&1 | tee resultados/revision/python.log
 .venv/bin/python -m ape09.comparacion | tee resultados/revision/comparacion.log
 .venv/bin/python scripts/verificar_notebook.py | tee resultados/revision/notebook.log
-.venv/bin/python scripts/generar_informe.py | tee resultados/revision/informe.log
-echo 'Verificación completa. Informe PDF actualizado desde resultados comprobados.'
+echo 'Verificación completa. El informe académico existente no se modifica.'
