@@ -1,7 +1,7 @@
 {
   "lenguaje": "Python",
-  "version": "3.14.4",
-  "sistema": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "version": "3.14.10",
+  "sistema": "Linux-7.3.8-1-cachyos-x86_64-with-glibc2.44",
   "parametros": {
     "semilla": 123457,
     "a": 16807,

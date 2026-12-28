@@ -46,7 +46,7 @@ Este rechazo ilustra el conteo y la eficiencia, pero no mejora la generación: l
 
 ## Resultados
 
-`results/comparacion.csv`: media, varianza, desviación estándar y aceptación. `results/graficos`: nueve gráficos con las distribuciones y ambas medias. `results/resumen.txt`: parámetros generales. La varianza usa N-1. Python y Java tienen generadores distintos, por lo que no se esperan muestras idénticas.
+Cada implementación escribe sus salidas en su propia carpeta: Python en `Proyecto_python/results/` y Java en `Proyecto_java/results/`. Allí se guardan `comparacion.csv`, `resumen.txt` y nueve gráficos dentro de `graficos/`. La varianza experimental usa N-1. Python y Java tienen generadores distintos, por lo que no se esperan muestras idénticas.
 
 ## Aplicaciones en Computación
 

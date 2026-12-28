@@ -4,15 +4,16 @@
 [INFO] Building ape07-montecarlo 1.0.0
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 25108 auto-discovered prefixes for remote repository central (prefixes-central.txt)
 [INFO] 
-[INFO] --- resources:3.3.1:resources (default-resources) @ ape07-montecarlo ---
-[INFO] skip non existing resourceDirectory /home/anderson-coello/Escritorio/WorkSpace-QUINTOCICLO/Simulacion/APEs-Simulacion/02Unidad/07APE/java/src/main/resources
+[INFO] --- resources:3.5.0:resources (default-resources) @ ape07-montecarlo ---
+[INFO] skip non existing resourceDirectory /home/andersonc/Escritorio/WorkingAreaQuintoCiclo/Simulacion/APES/02Unidad/07APE/java/src/main/resources
 [INFO] 
 [INFO] --- compiler:3.14.0:compile (default-compile) @ ape07-montecarlo ---
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
-[INFO] --- resources:3.3.1:testResources (default-testResources) @ ape07-montecarlo ---
-[INFO] skip non existing resourceDirectory /home/anderson-coello/Escritorio/WorkSpace-QUINTOCICLO/Simulacion/APEs-Simulacion/02Unidad/07APE/java/src/test/resources
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ ape07-montecarlo ---
+[INFO] skip non existing resourceDirectory /home/andersonc/Escritorio/WorkingAreaQuintoCiclo/Simulacion/APES/02Unidad/07APE/java/src/test/resources
 [INFO] 
 [INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ ape07-montecarlo ---
 [INFO] Nothing to compile - all classes are up to date.
@@ -24,7 +25,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running ec.edu.simulacion.ape07.ModeloTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.141 s -- in ec.edu.simulacion.ape07.ModeloTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in ec.edu.simulacion.ape07.ModeloTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -35,6 +36,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.746 s
-[INFO] Finished at: 2026-11-15T14:44:55-05:00
+[INFO] Total time:  2.700 s
+[INFO] Finished at: 2026-12-28T14:47:26-05:00
 [INFO] ------------------------------------------------------------------------
