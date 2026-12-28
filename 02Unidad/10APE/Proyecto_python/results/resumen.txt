@@ -1,0 +1,5 @@
+APE 10 - DISTRIBUCIONES
+Semilla: 42
+Propuesta g=f; envolvente 2*f. Aceptacion teorica: 50%.
+La propuesta ya tiene la distribucion objetivo; el rechazo es didactico, no una optimizacion.
+Varianza experimental con divisor N-1.

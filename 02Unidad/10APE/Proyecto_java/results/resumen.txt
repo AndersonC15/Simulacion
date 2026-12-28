@@ -1,0 +1,4 @@
+Semilla: 42
+Propuesta g=f; envolvente 2*f. Aceptacion teorica 50%.
+El rechazo es didactico, no una optimizacion.
+Varianza muestral con divisor N-1.
