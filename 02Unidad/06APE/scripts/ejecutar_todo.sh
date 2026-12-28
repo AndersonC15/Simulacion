@@ -12,4 +12,4 @@ cd "$APE_DIR"
 "$APE_JAVA" -jar java/target/ape06.jar ejecutar --config config/generadores.csv --salida resultados/java
 "$APE_PYTHON" -m ape06 benchmark --config config/generadores.csv --salida resultados/python
 "$APE_JAVA" -jar java/target/ape06.jar benchmark --config config/generadores.csv --salida resultados/java
-"$APE_PYTHON" -m ape06.controlador.entrega
+"$APE_PYTHON" -m ape06.controlador.comparacion

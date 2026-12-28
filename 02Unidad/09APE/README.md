@@ -4,7 +4,7 @@
 
 El proyecto implementa la práctica en **Python y Java**, con MVC, POO, estrategias para las distribuciones e inyección de dependencias. Ambos programas generan candidatos, deciden cuáles aceptar y exportan CSV, estadísticas y gráficas PNG.
 
-- [Informe académico](APE09-CoelloAnderson-U2-Simulacion.pdf): utiliza la plantilla del APE08, con el logo UNL, encabezado institucional, tabla de identificación, tipografía Times y secciones académicas. Incluye el fundamento, resultados, gráficas, ocho preguntas de control y bibliografía.
+- [Documento académico](APE09-CoelloAnderson-U2-Simulacion.pdf): utiliza la plantilla del APE08, con el logo UNL, encabezado institucional, tabla de identificación, tipografía Times y secciones académicas. Incluye el fundamento, resultados, gráficas, ocho preguntas de control y bibliografía.
 - La práctica corresponde a la guía de la semana 9, con fechas **26 y 27 de noviembre de 2026**.
 - [Notebook](notebooks/APE09.ipynb): explicación ejecutable que reutiliza el modelo Python.
 
@@ -45,7 +45,7 @@ Después de ejecutar los experimentos:
 bash scripts/verificar.sh
 ```
 
-Este paso ejecuta las pruebas Java y Python, verifica los archivos de ambos lenguajes y ejecuta el notebook. No crea ni modifica el informe académico existente en la raíz de `09APE`.
+Este paso ejecuta las pruebas Java y Python, verifica los archivos de ambos lenguajes y ejecuta el notebook.
 
 Los scripts se detienen si un paso falla. Los registros se guardan en `resultados/revision/`. También puedes invocarlos mediante una ruta absoluta porque resuelven la ubicación de `09APE` desde el propio script.
 
@@ -54,7 +54,7 @@ Los scripts se detienen si un paso falla. Los registros se guardan en `resultado
 | Herramienta | Requisito | Uso |
 |---|---|---|
 | Sistema | Linux con Bash para los scripts incluidos | Preparación, ejecución y verificación |
-| Python | 3.11 o superior, con `venv` y `pip` | Programa Python, comparación, notebook e informe |
+| Python | 3.11 o superior, con `venv` y `pip` | Programa Python, comparación y notebook |
 | Java | JDK 21 o superior, con `java` y `javac` | Compilación y ejecución Java |
 | Maven | Comando `mvn` disponible | Gestionar la compilación y las pruebas Java |
 
@@ -129,7 +129,7 @@ Los dos programas deben utilizar la misma semilla y las mismas cantidades para c
 
 Se utiliza la forma `--opcion VALOR`. Los programas rechazan opciones repetidas o desconocidas y parámetros fuera de los límites; los errores de entrada o escritura terminan con código 2 y un mensaje. Los límites de cantidad son decisiones operativas del proyecto.
 
-**Los archivos de salida con el mismo nombre se reemplazan.** Usa `--salida` para conservar otras corridas. El informe interpreta la configuración predeterminada: su generador exige semilla 123457 y N=1000,5000,10000 para mantener coherencia entre los datos y el análisis escrito.
+**Los archivos de salida con el mismo nombre se reemplazan.** Usa `--salida` para conservar otras corridas. La configuración predeterminada utiliza semilla 123457 y N=1000,5000,10000.
 
 ## 5. Qué experimentos realiza
 
@@ -167,7 +167,7 @@ Los momentos se calculan solo sobre aceptados mediante Welford. La varianza desc
 | `resultados/comparacion/diagnostico.csv` | Diagnóstico KS y error estándar bajo el modelo IID |
 | `resultados/comparacion/verificacion.json` | Parámetros, cantidades comprobadas, diferencias y tolerancias |
 | `resultados/revision/` | Registros de compilación/pruebas y notebook ejecutado |
-| `APE09-CoelloAnderson-U2-Simulacion.pdf` | Informe académico entregable |
+| `APE09-CoelloAnderson-U2-Simulacion.pdf` | Documento académico entregable |
 
 Cada carpeta de lenguaje contiene:
 
@@ -189,11 +189,11 @@ En la configuración principal verificada, N=10000 produjo:
 
 Fuente: los CSV generados por ambos programas. La comparación de los 48000 candidatos por lenguaje obtuvo diferencia numérica máxima `0.0` en esta configuración.
 
-Los datos de consola, CSV, JSON e informe conservan la representación que permite recuperar el mismo float/double, sin limitar artificialmente los decimales. Se utiliza doble precisión IEEE 754; los resultados periódicos teóricos también se indican como fracciones exactas. Las etiquetas de ejes son referencias visuales.
+Los datos de consola, CSV y JSON conservan la representación que permite recuperar el mismo float/double, sin limitar artificialmente los decimales. Se utiliza doble precisión IEEE 754; los resultados periódicos teóricos también se indican como fracciones exactas. Las etiquetas de ejes son referencias visuales.
 
-El diagnóstico KS conserva p<0.05 para los tres escenarios con N=1000 y p>0.05 con N=5000 y N=10000 en la secuencia utilizada. Es un análisis exploratorio con supuesto IID, no una certificación del generador; sus resultados completos se explican en el informe.
+El diagnóstico KS conserva p<0.05 para los tres escenarios con N=1000 y p>0.05 con N=5000 y N=10000 en la secuencia utilizada. Es un análisis exploratorio con supuesto IID, no una certificación del generador; sus resultados completos se explican en el documento académico entregado.
 
-## 7. Pruebas, notebook e informe
+## 7. Pruebas y notebook
 
 La suite incluye **33 pruebas Python y 17 JUnit**, sin omisiones en la ejecución comprobada. Prueba decisiones de frontera, semillas extremas, entradas inválidas, muestras vacías, rutas con espacios, fallos de escritura, alteración de candidatos/resúmenes/metadatos y PNG corruptos. La prueba de carga genera y compara 300000 candidatos por lenguaje con N=100000 por escenario.
 
@@ -219,8 +219,6 @@ Para ejecutar solo el notebook, después de preparar el proyecto:
 ```
 
 Puedes abrir el notebook en VS Code/Jupyter seleccionando el intérprete de `.venv` de **09APE**. Su salida se guarda en `resultados/notebook`. El verificador automático utiliza un kernel local y registra su configuración en `.cache`, sin instalar kernels globales.
-
-El informe académico entregable ya está en `APE09-CoelloAnderson-U2-Simulacion.pdf`. Los scripts de esta carpeta no generan ni modifican ese PDF.
 
 ## 8. Estructura y archivos regenerables
 
@@ -254,7 +252,7 @@ Puedes reconstruir los siguientes directorios si los eliminas:
 | `resultados/` | `ejecutar.sh` genera simulaciones; `verificar.sh` añade evidencias y notebook |
 | `__pycache__/` | Python lo crea al importar los módulos |
 
-Estos directorios están excluidos de Git. Para reconstruir el proyecto conserva el código fuente, los archivos de dependencias, los scripts y el notebook. La guía de la semana 9 es la fuente académica; el informe PDF existente es el entregable. El análisis y las respuestas están en el informe; las instrucciones de uso están en este README.
+Estos directorios están excluidos de Git. Para reconstruir el proyecto conserva el código fuente, los archivos de dependencias, los scripts y el notebook. La guía de la semana 9 es la fuente académica; el PDF incluido contiene el análisis y las respuestas de control.
 
 ## 9. Problemas frecuentes
 
@@ -267,4 +265,4 @@ Estos directorios están excluidos de Git. Para reconstruir el proyecto conserva
 - **Jupyter no puede iniciar el kernel:** necesita comunicación local entre cliente y kernel; revisa las restricciones del entorno.
 - **No se puede escribir la salida:** comprueba que la ruta corresponda a una carpeta y tengas permisos de escritura.
 
-Los scripts se comprobaron en Linux. Las tablas y la bibliografía del informe proceden de la guía, las referencias técnicas enlazadas y las ejecuciones locales. El estudiante debe revisar y comprender el desarrollo antes de presentarlo.
+Los scripts se comprobaron en Linux. Las tablas y la bibliografía del documento académico proceden de la guía, las referencias técnicas enlazadas y las ejecuciones locales. El estudiante debe revisar y comprender el desarrollo antes de presentarlo.

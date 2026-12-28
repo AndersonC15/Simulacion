@@ -7,7 +7,7 @@ name = "ape08-transformada-inversa"
 version = "1.0.0"
 description = "Generación uniforme y exponencial por transformada inversa en MVC"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "pandas>=2.1", "matplotlib>=3.8", "reportlab>=4.0"]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "matplotlib>=3.8"]
 
 [project.scripts]
 ape08 = "ape08.__main__:main"

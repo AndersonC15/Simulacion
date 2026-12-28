@@ -37,7 +37,7 @@ Los comandos reemplazan las salidas con los mismos nombres. Los scripts resuelve
 
 ## Ejecutar Python por separado
 
-Para demostrar el programa sin reemplazar los datos principales del informe:
+Para demostrar el programa sin reemplazar los datos principales:
 
 ```bash
 .venv/bin/python -m ape07 \
@@ -137,7 +137,7 @@ Error absoluto = |π estimado - π de referencia|
 
 Cada tamaño y cada repetición reinician la semilla. Por eso los conteos se repiten y los tamaños utilizan prefijos de la misma secuencia. Antes de medir se realizan tres calentamientos de hasta 10 000 puntos. Se mide la generación y clasificación mediante `perf_counter` y `System.nanoTime`; compilación, calentamientos, consola, archivos y gráficas quedan fuera del intervalo medido. Se conserva cada duración y se presenta su mediana.
 
-El cálculo tiene complejidad **O(N)** porque procesa una vez cada punto. Más puntos aumentan el trabajo y no garantizan que el error absoluto disminuya en cada ejecución. La relación ideal `1/√N` describe la escala de la desviación estándar bajo muestreo uniforme e independiente; la curva del informe es una referencia visual y no una cota garantizada para el LCG.
+El cálculo tiene complejidad **O(N)** porque procesa una vez cada punto. Más puntos aumentan el trabajo y no garantizan que el error absoluto disminuya en cada ejecución. La relación ideal `1/√N` describe la escala de la desviación estándar bajo muestreo uniforme e independiente; la curva de referencia es visual y no una cota garantizada para el LCG.
 
 ## Resultados y comparación
 

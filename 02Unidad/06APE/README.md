@@ -2,7 +2,7 @@
 
 Práctica de Simulación que implementa un generador congruencial lineal (LCG) y aplica pruebas estadísticas a sus secuencias. Incluye versiones independientes en Python y Java, una comparación entre sus resultados y un benchmark para estimar π.
 
-El informe académico para la entrega está en [APE06-CoelloAnderson-U2-Simulacion.pdf](APE06-CoelloAnderson-U2-Simulacion.pdf). La ejecución también genera un informe técnico con resultados actuales en `resultados/comparacion/informe.pdf`.
+El documento académico entregable está en [APE06-CoelloAnderson-U2-Simulacion.pdf](APE06-CoelloAnderson-U2-Simulacion.pdf).
 
 ## Qué hace el proyecto
 
@@ -47,8 +47,8 @@ bash scripts/preparar.sh && bash scripts/ejecutar_todo.sh && bash scripts/verifi
 Qué hace cada script:
 
 1. **`preparar.sh`** comprueba Python, Java y Maven; selecciona o instala el JDK compatible; crea `python/.venv`; instala las dependencias de Python y el paquete; y ejecuta `mvn verify` para compilar Java y correr sus pruebas.
-2. **`ejecutar_todo.sh`** ejecuta la validación estadística y el benchmark en Python y Java, compara ambos resultados y genera el informe técnico en PDF y Markdown.
-3. **`verificar.sh`** vuelve a ejecutar las pruebas Maven/JUnit y pytest, y compara los resultados existentes. Debe ejecutarse después de `ejecutar_todo.sh` para verificar la equivalencia de ambos lenguajes.
+2. **`ejecutar_todo.sh`** ejecuta la validación estadística y el benchmark en Python y Java, y compara ambos resultados.
+3. **`verificar.sh`** vuelve a ejecutar las pruebas Maven/JUnit y pytest, y compara los resultados existentes. Puede ejecutarse después de `ejecutar_todo.sh` para verificar la equivalencia de ambos lenguajes.
 
 Los scripts localizan la carpeta del proyecto por su propia ubicación. Las rutas de configuración y salida de los comandos individuales, en cambio, se interpretan desde el directorio actual; para los ejemplos siguientes, ejecuta los comandos desde `06APE`.
 
@@ -154,15 +154,15 @@ bash scripts/preparar.sh
 
 Mantén esa variable definida también al ejecutar los scripts Java y de verificación si el JDK no está en `PATH`.
 
-## Comparar resultados y regenerar el informe técnico
+## Comparar resultados
 
 Después de ejecutar la validación y el benchmark en **ambos lenguajes**, puedes correr solo el comparador:
 
 ```bash
-python/.venv/bin/python -m ape06.controlador.entrega
+python/.venv/bin/python -m ape06.controlador.comparacion
 ```
 
-Este comando verifica los resultados y crea `resultados/comparacion/informe.pdf` y `informe.md`. El comando instalado equivalente es `ape06-comparar`. El comparador acepta `--python`, `--java` y `--salida` para indicar otras carpetas.
+Este comando verifica las secuencias, las estadísticas, las pruebas y el benchmark, y actualiza los CSV y JSON de comparación. El comando instalado equivalente es `ape06-comparar`. El comparador acepta `--python`, `--java` y `--salida` para indicar otras carpetas.
 
 ## Resultados
 
@@ -177,7 +177,6 @@ La ejecución completa guarda los archivos en `resultados/`:
 | `resultados/comparacion/secuencia_*.csv` | Comparación fila por fila entre Python y Java. |
 | `resultados/comparacion/tabla_guia.csv` | Comparación de estimaciones de π y tiempos. |
 | `resultados/comparacion/verificacion.json` | Resumen de la verificación numérica. |
-| `resultados/comparacion/informe.pdf` y `informe.md` | Informe técnico generado desde la ejecución. |
 | `resultados/revision/` | Registros de Maven, pytest y comparación creados por `verificar.sh`. |
 
 Los resultados y herramientas locales (`resultados/`, `.tools/`, el entorno Python y `java/target/`) están excluidos de Git. El código, configuración y documentación permanecen en el proyecto.

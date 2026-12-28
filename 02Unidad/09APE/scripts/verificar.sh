@@ -9,4 +9,4 @@ mvn -B -ntp -f java/pom.xml verify 2>&1 | tee resultados/revision/java.log
 .venv/bin/python scripts/verificar_python.py 2>&1 | tee resultados/revision/python.log
 .venv/bin/python -m ape09.comparacion | tee resultados/revision/comparacion.log
 .venv/bin/python scripts/verificar_notebook.py | tee resultados/revision/notebook.log
-echo 'Verificación completa. El informe académico existente no se modifica.'
+echo 'Verificación completa. Python, Java y el cuaderno están comprobados.'

@@ -1,4 +1,4 @@
-"""Audita los archivos de dos ejecuciones independientes antes de crear el informe."""
+"""Audita y compara los resultados de las ejecuciones de Python y Java."""
 
 import csv
 from itertools import zip_longest

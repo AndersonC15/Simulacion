@@ -2,29 +2,11 @@
 
 Práctica de **Simulación, quinto ciclo de Computación**. Implementa los ocho pasos de la guía de la semana 5 y utiliza sus diapositivas para explicar el período y las limitaciones del generador.
 
-El proyecto ya incluye resultados ejecutados: [informe con tablas, gráficas, análisis, preguntas y conclusiones](resultados/informe.md). La cobertura de cada requisito está en [docs/requisitos.md](docs/requisitos.md); las cinco revisiones están en [docs/revisiones.md](docs/revisiones.md).
+El proyecto incluye los resultados de Python y Java en `resultados/`, junto con tablas comparativas y gráficas. El PDF académico ya entregado está en la raíz de esta carpeta.
 
-## Informe académico para entregar
+## Documento académico incluido
 
-El informe institucional está en [APE05-CoelloAnderson-U2-Simulacion.pdf](APE05-CoelloAnderson-U2-Simulacion.pdf).
-Conserva el formato y el nombre del estudiante verificados en el informe APE 06;
-los datos de la práctica, el procedimiento y los resultados corresponden al APE 05.
-Incluye las tablas de 20 observaciones de ambas semillas, las cuatro gráficas,
-el análisis del período, las cinco preguntas de control, conclusiones y anexos.
-La procedencia se documenta en [docs/recursos/README.md](docs/recursos/README.md).
-
-Para regenerarlo desde `05APE`, después de preparar el proyecto:
-
-```bash
-.venv/bin/python -m pip install -r python/requirements-informe.txt
-.venv/bin/python scripts/generar_informe.py
-```
-
-El generador valida los 10 000 valores de ambos lenguajes y ambas semillas,
-los resúmenes, las gráficas y el registro de verificación conservado antes de
-reemplazar el PDF. No vuelve a ejecutar los experimentos ni modifica sus datos.
-Requiere Times New Roman o DejaVu Serif instalada. ReportLab se utiliza solo
-para este documento; no es necesario para ejecutar el generador LCG.
+El archivo [APE05-CoelloAnderson-U2-Simulacion.pdf](APE05-CoelloAnderson-U2-Simulacion.pdf) se conserva como documento académico entregable.
 
 ## Requisitos
 
@@ -44,7 +26,7 @@ bash scripts/preparar.sh
 bash scripts/ejecutar.sh
 ```
 
-La preparación crea `.venv`, instala el paquete Python en modo editable y compila y prueba Java mediante `java/pom.xml`. La ejecución recompila Java, genera 10 000 salidas con cada semilla en cada lenguaje, comprueba sus datos y reconstruye el informe. Las salidas anteriores con esos nombres se reemplazan.
+La preparación crea `.venv`, instala el paquete Python en modo editable y compila y prueba Java mediante `java/pom.xml`. La ejecución recompila Java, genera 10 000 salidas con cada semilla en cada lenguaje y valida la coincidencia de sus datos. Las salidas anteriores con esos nombres se reemplazan.
 
 Los scripts resuelven la raíz desde su propia ubicación, por lo que también se pueden invocar con una ruta absoluta desde otro directorio. El entorno virtual se crea localmente; debe recrearse al trasladar la carpeta a otra computadora.
 
@@ -114,14 +96,12 @@ resultados/
 │   └── semilla_54321.csv / .json / .png
 ├── comparacion_20_semilla_12345.csv
 ├── comparacion_20_semilla_54321.csv
-└── informe.md
 ```
 
 - Los CSV completos contienen `n,x,u` y 10 000 filas de datos cada uno.
 - Los JSON registran parámetros, cantidad, Hull–Dobell, ciclo observado y estadísticas descriptivas.
 - Cada PNG muestra todas las salidas, un detalle de las primeras 200 y los pares consecutivos `(Un,Un+1)`.
 - Las dos tablas comparativas incluyen los enteros y normalizados de ambos lenguajes en las primeras 20 posiciones.
-- El informe responde las cinco preguntas de control y presenta conclusiones basadas en los resultados.
 
 Después de ejecutar ambos programas con las dos semillas se puede repetir solamente la comparación:
 
@@ -129,11 +109,11 @@ Después de ejecutar ambos programas con las dos semillas se puede repetir solam
 .venv/bin/python scripts/comparar.py
 ```
 
-El comparador exige los **10 000 pares idénticos por semilla**, verifica índices, recurrencia, normalización, rangos, estadísticas y metadatos y comprueba la presencia de los PNG. Compara números, porque los formatos textuales válidos del CSV pueden diferir entre lenguajes. En esta práctica `Xn/2^32` es representable exactamente en `double`/`float`; los decimales de consola se muestran de forma exacta. El informe redondea a 12 decimales para facilitar la lectura.
+El comparador exige los **10 000 pares idénticos por semilla**, verifica índices, recurrencia, normalización, rangos, estadísticas y metadatos y comprueba la presencia de los PNG. Compara números, porque los formatos textuales válidos del CSV pueden diferir entre lenguajes. En esta práctica `Xn/2^32` es representable exactamente en `double`/`float`.
 
 Resultado comprobado: **20 000 pares Python/Java coincidentes**, considerando ambas semillas, y **14 pruebas unitarias aprobadas**, siete por lenguaje.
 
-El período es **4 294 967 296**, justificado por las tres condiciones de Hull–Dobell. En 10 000 salidas no se observó el cierre del ciclo; la longitud de la muestra no debe reportarse como período. [El informe desarrolla el cálculo](resultados/informe.md).
+El período es **4 294 967 296**, justificado por las tres condiciones de Hull–Dobell. En 10 000 salidas no se observó el cierre del ciclo; la longitud de la muestra no debe reportarse como período.
 
 ## Arquitectura MVC, POO y patrón Strategy
 

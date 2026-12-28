@@ -1,4 +1,4 @@
-"""Valida ambos programas y arma las tablas y el informe del APE 05."""
+"""Valida las salidas de Python y Java y arma tablas comparativas."""
 
 import argparse
 import csv
@@ -59,13 +59,13 @@ def leer_resumen(ruta: Path, lenguaje: str, semilla: int, filas: list) -> dict:
 
 
 def comparar(resultados: Path) -> None:
-    tablas, resumenes = {}, {}
+    tablas = {}
     for semilla in SEMILLAS:
         por_lenguaje = {}
         for carpeta, lenguaje in (("python", "Python"), ("java", "Java")):
             base = resultados / carpeta / f"semilla_{semilla}"
             filas = leer_csv(base.with_suffix(".csv"), semilla)
-            resumenes[(carpeta, semilla)] = leer_resumen(base.with_suffix(".json"), lenguaje, semilla, filas)
+            leer_resumen(base.with_suffix(".json"), lenguaje, semilla, filas)
             if not base.with_suffix(".png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError(f"Gráfica PNG inválida: {base}")
             por_lenguaje[carpeta] = filas
@@ -84,44 +84,7 @@ def comparar(resultados: Path) -> None:
                       zip(tablas[12_345]["python"], tablas[54_321]["python"]))
     if diferencias != CANTIDAD:
         raise ValueError("El cambio de semilla no produjo las diferencias esperadas.")
-    escribir_informe(resultados, tablas, resumenes, diferencias)
     print("Comparación correcta: 20 000 pares Python/Java idénticos (dos semillas).")
-    print(f"Informe y tablas: {resultados}")
-
-
-def escribir_informe(resultados: Path, tablas: dict, resumenes: dict, diferencias: int) -> None:
-    lineas = [
-        "# Informe de resultados — APE 05: Generador Congruencial Lineal", "",
-        "Informe construido a partir de las salidas ejecutadas de Python y Java.", "",
-        "## Objetivo y método", "",
-        "Se implementó `X(n+1) = (a·X(n)+c) mod m`, con `Un = Xn/m`.",
-        "Parámetros: `a=1664525`, `c=1013904223`, `m=4294967296`; 10 000 salidas por lenguaje y semilla.",
-        "`X0` es la semilla; las salidas comienzan en `X1`. La segunda semilla `54321` es una elección del experimento; la guía solo solicita cambiarla.", "",
-        "## Comparación de las primeras 20 observaciones", "",
-        "Se verificó igualdad numérica exacta de enteros y normalizados en las 10 000 posiciones de cada semilla. Las tablas presentan las primeras 20 requeridas.",
-        "Aquí se muestran 12 decimales; los CSV conservan precisión de ida y vuelta.", "",
-    ]
-    for semilla in SEMILLAS:
-        lineas.extend([f"### Semilla {semilla}", "",
-                       "| n | Xn Python | Xn Java | Un Python | Un Java | Coinciden |",
-                       "|---:|---:|---:|---:|---:|:---:|"])
-        for py, java in zip(tablas[semilla]["python"][:20], tablas[semilla]["java"][:20]):
-            lineas.append(f"| {py[0]} | {py[1]} | {java[1]} | {py[2]:.12f} | {java[2]:.12f} | Sí |")
-        lineas.extend(["", f"![Secuencia Python, semilla {semilla}](python/semilla_{semilla}.png)", "",
-                       f"![Secuencia Java, semilla {semilla}](java/semilla_{semilla}.png)", ""])
-    lineas.extend(["## Estadísticas descriptivas", "",
-                   "| Lenguaje | Semilla | Mínimo | Máximo | Media | Varianza poblacional |",
-                   "|:---|---:|---:|---:|---:|---:|"])
-    for (lenguaje, semilla), resumen in resumenes.items():
-        s = resumen["estadisticas_descriptivas"]
-        lineas.append(f"| {lenguaje.title()} | {semilla} | {s['minimo']:.10f} | {s['maximo']:.10f} | {s['media']:.10f} | {s['varianza_poblacional']:.10f} |")
-    lineas.extend(["", "Estas medidas describen la muestra; no constituyen pruebas de uniformidad ni de independencia.", "",
-                   "## Cambio de semilla y observaciones", "",
-                   f"Cambiar de 12345 a 54321 modificó las {diferencias} observaciones en la misma posición. Python y Java continuaron coincidiendo exactamente.",
-                   "Cada PNG muestra la secuencia completa, las primeras 200 salidas y los pares consecutivos `(Un, Un+1)` tratados en las diapositivas.",
-                   "Los valores oscilan dentro de `[0,1)`. La dispersión visual de los pares no demuestra independencia; un período largo tampoco elimina las limitaciones del LCG.", "",
-                   (RAIZ / "docs/fundamento.md").read_text(encoding="utf-8"), ""])
-    (resultados / "informe.md").write_text("\n".join(lineas), encoding="utf-8")
 
 
 def main() -> None:

@@ -6,13 +6,13 @@ Práctica de **Simulación, quinto ciclo de Computación**. Implementé el mismo
 
 Organicé ambos programas con **MVC y POO**. Utilicé **Strategy** para separar las distribuciones Uniforme y Exponencial del experimento que transforma las observaciones.
 
-## Informe de la práctica
+## Documento académico incluido
 
-El informe está en [APE08-CoelloAnderson-U2-Simulacion.pdf](APE08-CoelloAnderson-U2-Simulacion.pdf). Sigue el formato de los informes anteriores: encabezado institucional, identificación, objetivos, materiales, herramientas, metodología, resultados, siete preguntas de control, conclusiones, bibliografía y anexos.
+El documento está en [APE08-CoelloAnderson-U2-Simulacion.pdf](APE08-CoelloAnderson-U2-Simulacion.pdf). Incluye encabezado institucional, identificación, objetivos, materiales, herramientas, metodología, resultados, siete preguntas de control, conclusiones, bibliografía y anexos.
 
  Las fechas de la práctica son **19 y 20 de noviembre de 2026**.
 
-El PDF es un documento entregable conservado en la raíz de `08APE`. Los scripts actuales generan y verifican los experimentos; **no reconstruyen ni actualizan el informe PDF**. Si cambio los parámetros o el contenido del proyecto, debo revisar el informe por separado.
+El PDF académico está conservado en la raíz de `08APE`.
 
 ## Requisitos
 
@@ -48,7 +48,7 @@ En una copia recién descargada sigo el orden **preparar → ejecutar → verifi
 
 Los resultados con los mismos nombres se reemplazan. Para conservar otra corrida, utilizo
 `--salida` en los comandos individuales. `.venv`, `java/target`, `.cache` y `resultados` están
-excluidos de Git y se reconstruyen con esos comandos; el informe PDF está fuera de resultados.
+excluidos de Git y se reconstruyen con esos comandos. El PDF académico está conservado en la raíz de `08APE`.
 
 ## Ejecutar Python por separado
 
@@ -182,7 +182,7 @@ perfecta del LCG. No se garantiza que aumentar N reduzca cada error en cada corr
 | `.../primeros10.csv` | Primeras diez observaciones, también mostradas por consola |
 | `.../verificacion.json` | Cantidades verificadas, diferencias y tolerancias |
 | `resultados/revision/*.log` | Compilación, ejecución y pruebas |
-| `APE08-CoelloAnderson-U2-Simulacion.pdf` | Informe académico entregable con identificación, método, resultados y respuestas; se revisa por separado |
+| `APE08-CoelloAnderson-U2-Simulacion.pdf` | Documento académico entregable con identificación, método, resultados y respuestas |
 
 Para comparar otra ejecución de ambos lenguajes:
 
@@ -198,7 +198,7 @@ los archivos. Exige igualdad de estados y U; admite `rtol=2e-12`, `atol=0` para 
 no errores de muestreo. Para la configuración principal verificó 10 000 filas y 30 000 X por lenguaje;
 la mayor diferencia absoluta entre X fue `1.1102230246251565e-16`.
 
-Para volver a comparar solamente los resultados principales, ejecuto `.venv/bin/python -m ape08.comparacion` sin opciones. Las respuestas de control y el análisis del experimento están dentro del informe PDF.
+Para volver a comparar solamente los resultados principales, ejecuto `.venv/bin/python -m ape08.comparacion` sin opciones. Las respuestas de control y el análisis del experimento están en el PDF académico.
 
 ## Arquitectura MVC, POO y patrón Strategy
 
@@ -280,7 +280,7 @@ La verificación respalda la configuración principal y los casos ejecutados. Qu
 ## Enlaces y procedencia
 
 - [Repositorio de la práctica en GitHub](https://github.com/AndersonC15/Simulacion/tree/main/02Unidad/08APE).
-- [Informe académico](APE08-CoelloAnderson-U2-Simulacion.pdf).
+- [Documento académico](APE08-CoelloAnderson-U2-Simulacion.pdf).
 
 La guía cita las diapositivas de la semana 8, que no están disponibles en esta carpeta. El contenido se sustenta en la guía, el código y los resultados comprobados.
 

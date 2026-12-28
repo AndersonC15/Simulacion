@@ -7,4 +7,4 @@ JAVA_HOME="$APE_JDK" mvn -B -ntp -f "$APE_DIR/java/pom.xml" verify 2>&1 | tee "$
 cd "$APE_DIR/python"
 .venv/bin/python -m pytest -q 2>&1 | tee "$APE_DIR/resultados/revision/pytest.log"
 cd "$APE_DIR"
-python/.venv/bin/python -m ape06.controlador.entrega 2>&1 | tee "$APE_DIR/resultados/revision/comparacion.log"
+python/.venv/bin/python -m ape06.controlador.comparacion 2>&1 | tee "$APE_DIR/resultados/revision/comparacion.log"
