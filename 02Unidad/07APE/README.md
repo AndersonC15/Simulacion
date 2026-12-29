@@ -143,10 +143,10 @@ El cálculo tiene complejidad **O(N)** porque procesa una vez cada punto. Más p
 
 | N | Interiores | π estimado | Error absoluto | Python (s) | Java (s) |
 |---:|---:|---:|---:|---:|---:|
-| 1 000 | 765 | 3.060000 | 0.08159265 | 0.00069456 | 0.00014955 |
-| 10 000 | 7 850 | 3.140000 | 0.00159265 | 0.00699646 | 0.00130951 |
-| 100 000 | 78 608 | 3.144320 | 0.00272735 | 0.07093225 | 0.00159038 |
-| 1 000 000 | 785 969 | 3.143876 | 0.00228335 | 0.70752325 | 0.01375321 |
+| 1 000 | 765 | 3.060000 | 0.08159265 | 0.00074035 | 0.00017760 |
+| 10 000 | 7 850 | 3.140000 | 0.00159265 | 0.00752196 | 0.00173075 |
+| 100 000 | 78 608 | 3.144320 | 0.00272735 | 0.07736674 | 0.00211909 |
+| 1 000 000 | 785 969 | 3.143876 | 0.00228335 | 1.31052993 | 0.01616761 |
 
 Fuente: `resultados/python/resumen.csv` y `resultados/java/resumen.csv`. Los tiempos son medianas de cinco mediciones por tamaño. Ambos lenguajes obtuvieron los mismos conteos y estimaciones. En estos resultados, la menor diferencia respecto a π ocurrió con 10 000 puntos y Java registró menores medianas; los tiempos dependen del equipo y de estas implementaciones.
 

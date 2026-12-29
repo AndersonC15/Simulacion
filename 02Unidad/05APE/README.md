@@ -166,7 +166,6 @@ Clean Code se refleja en nombres del dominio, validaciones explícitas, métodos
 │   ├── src/main/java/ec/edu/simulacion/
 │   └── src/test/java/ec/edu/simulacion/
 ├── scripts/                      # preparar, ejecutar, verificar, comparar
-├── docs/                         # fundamento, requisitos, fuentes y revisiones
 └── resultados/                   # evidencia reproducible
 ```
 
@@ -188,7 +187,7 @@ mvn -B -ntp -f java/pom.xml test
 
 ## Fuentes y criterio de entrega
 
-La fuente de requisitos es la **guía de la semana 5**; las **diapositivas de la semana 5** sustentan el análisis. [docs/fuentes.md](docs/fuentes.md) identifica sus rutas, páginas y huellas SHA-256. Se incluye una copia de las diapositivas para que la carpeta sea autocontenida.
+La **guía de la semana 5** define los requisitos de la práctica; las **diapositivas de la semana 5** sustentan el análisis. Los archivos de esas fuentes no forman parte de esta carpeta.
 
 Para la preparación técnica se consultaron exclusivamente la [documentación oficial de venv](https://docs.python.org/3/library/venv.html) y la [guía oficial de Maven](https://maven.apache.org/guides/getting-started/). No se utilizaron como sustituto del contenido de clase.
 

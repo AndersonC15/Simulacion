@@ -109,7 +109,7 @@ Sin opciones, el JAR guarda la corrida principal en `resultados/java`. Desde un 
 Los límites de cantidad y número de tasas son decisiones operativas. También se rechazan tasas
 cuyos momentos teóricos o transformaciones no sean representables en doble precisión.
 Las entradas inválidas terminan con código 2 y un mensaje. La configuración principal coincide
-con N y tasas de la guía. Cambiar opciones permite experimentar; el PDF conservado interpreta exclusivamente los parámetros principales y no se actualiza al ejecutar los programas.
+con N y tasas de la guía. Cambiar opciones permite experimentar con otros tamaños y tasas.
 
 ## Parámetros y decisiones del experimento
 
