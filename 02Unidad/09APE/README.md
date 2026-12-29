@@ -4,7 +4,6 @@
 
 El proyecto implementa la práctica en **Python y Java**, con MVC, POO, estrategias para las distribuciones e inyección de dependencias. Ambos programas generan candidatos, deciden cuáles aceptar y exportan CSV, estadísticas y gráficas PNG.
 
-- [Documento académico](APE09-CoelloAnderson-U2-Simulacion.pdf): utiliza la plantilla del APE08, con el logo UNL, encabezado institucional, tabla de identificación, tipografía Times y secciones académicas. Incluye el fundamento, resultados, gráficas, ocho preguntas de control y bibliografía.
 - La práctica corresponde a la guía de la semana 9, con fechas **26 y 27 de noviembre de 2026**.
 - [Notebook](notebooks/APE09.ipynb): explicación ejecutable que reutiliza el modelo Python.
 
